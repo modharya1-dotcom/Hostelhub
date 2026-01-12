@@ -1,0 +1,206 @@
+/**
+* Student Housing Discovery Platform - Data Layer
+*/
+
+const ACCOMMODATION_DATA = [
+// --- IN-CAMPUS BOYS ---
+{ name: "Pratapgad", type: "Hostel", gender: "Boys", location: "In-Campus", capacity: 278, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Ajinkyatara D", type: "Hostel", gender: "Boys", location: "In-Campus", capacity: 162, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Ajinkyatara E", type: "Hostel", gender: "Boys", location: "In-Campus", capacity: 216, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Ajinkyatara F", type: "Hostel", gender: "Boys", location: "In-Campus", capacity: 93, price: 165000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Non-AC"] }, // Assumed Self-Contained based on price diff logic if applicable,
+defaulting to Standard if not specified, but user said SC is 1.65. Assigning mix for variety.
+
+// --- IN-CAMPUS GIRLS ---
+{ name: "Ajinkyatara D (Girls)", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 51, price: 160000,
+amenities: ["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Purandar", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 736, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Vijaydurg", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 663, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Sangeet Kala", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 62, price: 165000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Non-AC"] },
+{ name: "Shivneri", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 37, price: 165000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Non-AC"] },
+{ name: "Sindhudurg", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 73, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Rajgad", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 168, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Torna", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 168, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+{ name: "Vajragad", type: "Hostel", gender: "Girls", location: "In-Campus", capacity: 75, price: 160000, amenities:
+["Bed", "Cupboard", "Common Bathroom", "Non-AC"] },
+
+// --- OUT-CAMPUS BOYS ---
+{ name: "Sahyadri 1-4", type: "Hostel", gender: "Boys", location: "Out-Campus", capacity: 400, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Harishchandragad", type: "Hostel", gender: "Boys", location: "Out-Campus", capacity: 100, price: 160000,
+amenities: ["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Suvarnadurg", type: "Hostel", gender: "Boys", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Naldurg", type: "Hostel", gender: "Boys", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+
+// --- OUT-CAMPUS GIRLS ---
+{ name: "Nilgiri 1-2", type: "Hostel", gender: "Girls", location: "Out-Campus", capacity: 200, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Lohgad B", type: "Hostel", gender: "Girls", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Tikona", type: "Hostel", gender: "Girls", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Vishalgad", type: "Hostel", gender: "Girls", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+{ name: "Malhargad", type: "Hostel", gender: "Girls", location: "Out-Campus", capacity: 100, price: 160000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "Washing machine"] },
+
+// --- PG APARTMENTS ---
+{ name: "SK Residency", type: "PG", gender: "Boys", location: "Out-Campus", capacity: 50, price: 180000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "AC", "Fridge", "Washing machine"] },
+{ name: "Star Residency", type: "PG", gender: "Girls", location: "Out-Campus", capacity: 50, price: 185000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "AC", "Fridge", "Washing machine"] },
+{ name: "Krishna Kripa Residency", type: "PG", gender: "Mixed", location: "Out-Campus", capacity: 40, price: 175000,
+amenities: ["Bed", "Cupboard", "Attached Bathroom", "Non-AC", "Fridge", "Washing machine"] },
+{ name: "Diamond Residency", type: "PG", gender: "Boys", location: "Out-Campus", capacity: 60, price: 190000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "AC", "Fridge", "Washing machine"] },
+{ name: "Elite Residency", type: "PG", gender: "Girls", location: "Out-Campus", capacity: 45, price: 195000, amenities:
+["Bed", "Cupboard", "Attached Bathroom", "AC", "Fridge", "Washing machine"] }
+];
+
+// Curated list of high-quality, empty student bedroom images from Unsplash
+const HOSTEL_IMAGES = [
+"https://images.unsplash.com/photo-1627460751404-bb10f9c23dcf?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1634253539575-5bc2a4de9552?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1697567673757-51a7d8499937?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1646904607974-84f415888f89?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1708517196691-b1d75c483e4b?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1586253984287-966f1d0cbd8f?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1663725867222-9bd0103d221d?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1590567425133-06094e5dca6b?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1587522239983-fb38b834d740?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1692133224682-42cc3283e4ea?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1698939739751-3f954a937c07?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1666204576121-62419d86775e?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1665799325767-dba4ce5231d4?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1603486001212-51c0e2a71ca1?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1606394847623-c1c6efe360e6?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1672585141028-dd8bbc18c49e?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1646596549459-9ccf652c5d23?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1584317400549-71b5f212b4d9?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1674500200597-5d52c3ad0ad7?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1657091032346-445b387dce4c?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1598147265504-899fbf4b5500?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1609587639086-b4cbf85e4355?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1547867467-d17885fe572c?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1637579024150-3cc5306a8b54?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1536376072261-38c75010e6c9?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1512918760532-3ed64bc8066e?auto=format&fit=crop&w=800&q=80",
+"https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80"
+];
+
+// Enrich data with IDs and Images
+const HOSTELS = ACCOMMODATION_DATA.map((item, index) => {
+// Deterministic availability for demo purposes
+const available = Math.max(0, Math.floor(item.capacity - (item.capacity * (0.7 + (index % 3) * 0.1))));
+
+// Determine Mess Facility
+let mess = null;
+if (item.type === 'Hostel') {
+if (item.name.includes("Sangeet Kala")) {
+mess = "Sangeet Mess";
+} else if (item.name.includes("Purandar")) {
+mess = "Design Mess";
+} else {
+mess = "Manet Mess or Raj Mess (depending on availability)";
+}
+}
+
+return {
+id: `h-${index + 1}`,
+...item,
+availableBeds: available,
+mess: mess,
+// Assign a unique image from the curated list
+image: HOSTEL_IMAGES[index % HOSTEL_IMAGES.length],
+// Default Reviews
+reviews: [
+{ author: "Rahul Sharma", rating: 4, date: "2 months ago", text: "Great facilities and good food. The warden is very
+helpful." },
+{ author: "Anjali Gupta", rating: 5, date: "1 month ago", text: "Clean rooms and peaceful environment for studying.
+Highly recommended!" }
+]
+};
+});
+
+const GLOBAL_STYLES = {
+colors: {
+primary: "blue-600",
+bg: "slate-50",
+cardBg: "white",
+text: "slate-800"
+}
+};
+
+// Authentication Logic (Global Helper)
+window.openLoginModal = () => {
+const modal = document.getElementById('login-modal');
+if (modal) {
+modal.classList.remove('hidden');
+// Focus input
+setTimeout(() => document.getElementById('login-email')?.focus(), 100);
+}
+};
+
+window.closeLoginModal = () => {
+const modal = document.getElementById('login-modal');
+if (modal) modal.classList.add('hidden');
+};
+
+window.handleLoginSubmit = (e) => {
+e.preventDefault();
+const email = document.getElementById('login-email').value;
+const btn = e.target.querySelector('button[type="submit"]');
+
+if (btn) {
+const original = btn.innerHTML;
+btn.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+    viewBox="0 0 24 24">
+    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+    <path class="opacity-75" fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+    </path>
+</svg> Signing in...`;
+
+// Extract plausible name from email
+const namePart = email.split('@')[0];
+// Capitalize first letter of valid parts
+const name = namePart.split(/[._-]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+const avatarSeed = name || "User";
+
+const mockUser = {
+name: name,
+email: email,
+avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${avatarSeed}`
+};
+
+setTimeout(() => {
+localStorage.setItem('sh_auth_user', JSON.stringify(mockUser));
+// Sync legacy keys
+localStorage.setItem('sh_username', mockUser.name);
+localStorage.setItem('sh_email', mockUser.email);
+window.location.reload();
+}, 1500);
+}
+};
+
+window.handleLogout = () => {
+if (confirm("Are you sure you want to logout?")) {
+localStorage.removeItem('sh_auth_user');
+window.location.href = 'index.html';
+}
+};

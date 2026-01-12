@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - MIT HostelHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <div id="root">
+        <!-- Rendered via JS -->
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.getElementById('root');
+            const name = localStorage.getItem('sh_username');
+
+            root.innerHTML = `
+                ${Components.Navbar()}
+                
+                <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                    <div class="text-center mb-12">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-4">Student Community</h1>
+                        <p class="text-xl text-gray-500">Connect, share, and explore life at campus.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Events Column -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <h2 class="text-2xl font-bold text-gray-900">Upcoming Events</h2>
+                            
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex gap-6 hover:shadow-md transition-shadow">
+                                <div class="w-20 h-20 bg-blue-100 rounded-xl flex flex-col items-center justify-center text-blue-600 shrink-0">
+                                    <span class="text-sm font-bold uppercase">Feb</span>
+                                    <span class="text-2xl font-bold">14</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Valentine's Day Social</h3>
+                                    <p class="text-gray-500 mb-4">Join us for an evening of music, food, and fun at the main campus ground. Open to all hostel residents.</p>
+                                    <button class="text-blue-600 font-medium hover:underline">Register Now</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex gap-6 hover:shadow-md transition-shadow">
+                                <div class="w-20 h-20 bg-purple-100 rounded-xl flex flex-col items-center justify-center text-purple-600 shrink-0">
+                                    <span class="text-sm font-bold uppercase">Feb</span>
+                                    <span class="text-2xl font-bold">20</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Inter-Hostel Cricket Tournament</h3>
+                                    <p class="text-gray-500 mb-4">Cheer for your hostel team! Matches start at 9 AM in the sports complex.</p>
+                                    <button class="text-blue-600 font-medium hover:underline">View Schedule</button>
+                                </div>
+                            </div>
+
+                             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex gap-6 hover:shadow-md transition-shadow">
+                                <div class="w-20 h-20 bg-green-100 rounded-xl flex flex-col items-center justify-center text-green-600 shrink-0">
+                                    <span class="text-sm font-bold uppercase">Mar</span>
+                                    <span class="text-2xl font-bold">05</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 mb-2">Holi Celebration</h3>
+                                    <p class="text-gray-500 mb-4">Organic colors only. DJ and rain dance details coming soon.</p>
+                                    <button class="text-blue-600 font-medium hover:underline">Learn More</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- notices / polls -->
+                        <div class="space-y-8">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                                <h2 class="text-xl font-bold text-gray-900 mb-6">Notice Board</h2>
+                                <ul class="space-y-4">
+                                    <li class="pb-4 border-b border-gray-50">
+                                        <span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded">URGENT</span>
+                                        <p class="mt-2 text-sm text-gray-600">Water supply maintenance scheduled for tomorrow (10 AM - 2 PM) in Ajinkyatara Block.</p>
+                                    </li>
+                                    <li class="pb-4 border-b border-gray-50">
+                                        <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded">INFO</span>
+                                        <p class="mt-2 text-sm text-gray-600">New washing machines installed in Sahyadri ground floor laundry room.</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 p-6 rounded-2xl shadow-lg text-white" id="feedback-card">
+                                <h2 class="text-xl font-bold mb-2">Have a suggestion?</h2>
+                                <p class="text-blue-100 mb-4 text-sm">We'd love to hear from you. Your feedback helps us improve.</p>
+                                
+                                <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)">
+                                    <textarea required placeholder="Type your suggestion here..." class="w-full px-4 py-3 rounded-xl text-gray-800 text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-white/50 min-h-[100px] resize-none"></textarea>
+                                    <button type="submit" class="w-full bg-white text-blue-600 font-bold py-2 rounded-lg hover:bg-blue-50 transition-colors shadow-lg">Submit Feedback</button>
+                                </form>
+
+                                <!-- Success Message State -->
+                                <div id="feedback-success" class="hidden text-center py-4 animate-fade-in-up">
+                                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </div>
+                                    <h3 class="font-bold text-lg">Thank You!</h3>
+                                    <p class="text-blue-100 text-sm">Feedback submitted successfully.</p>
+                                    <button onclick="resetFeedback()" class="mt-4 text-xs text-white/80 hover:text-white underline">Send another</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                ${Components.Footer()}
+            `;
+
+            // Make functions global so they can be called from onclick
+            window.handleFeedbackSubmit = (e) => {
+                e.preventDefault();
+                const form = document.getElementById('feedback-form');
+                const btn = form.querySelector('button');
+                const originalText = btn.textContent;
+
+                btn.textContent = 'Sending...';
+                btn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    form.classList.add('hidden');
+                    document.getElementById('feedback-success').classList.remove('hidden');
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    form.reset();
+                }, 1000);
+            };
+
+            window.resetFeedback = () => {
+                document.getElementById('feedback-success').classList.add('hidden');
+                document.getElementById('feedback-form').classList.remove('hidden');
+            };
+
+            // Mobile Menu Logic
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                });
+            }
+            if (name) {
+                const display = document.getElementById('nav-username');
+                if (display) display.textContent = name.split(' ')[0];
+            }
+        });
+    </script>
+</body>
+
+</html>
